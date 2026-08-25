@@ -1,0 +1,22 @@
+{
+  "eyebrow": "AI Engineer · Builder · Systems",
+  "title": {
+    "line1": "Building systems",
+    "line2": "that",
+    "highlight": "think."
+  },
+  "description": "I build production AI systems, RAG pipelines, backend infrastructure and developer tools.",
+  "actions": [
+    {
+      "label": "View Projects",
+      "href": "#projects",
+      "type": "primary"
+    },
+    {
+      "label": "GitHub ↗",
+      "href": "https://github.com/PrabhakaranVijay",
+      "type": "secondary",
+      "external": true
+    }
+  ]
+}

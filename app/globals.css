@@ -12,6 +12,7 @@
   --foreground-muted: #666666;
 
   --border: #e7e7e4;
+  /* --border-faint: var(--border); */
 
   --accent: #ff5a1f;
   --accent-hover: #e94a12;
@@ -30,6 +31,7 @@
   --foreground-muted: #8b949e;
 
   --border: #21282b;
+  /* --border-faint: var(--border); */
 
   --accent: #00e5ff;
   --accent-hover: #67f3ff;
@@ -90,4 +92,538 @@ button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* =========================================================
+   HERO SYSTEM
+   ========================================================= */
+
+.hero-background {
+  z-index: 0;
+}
+
+/* ---------------------------------------------------------
+   Responsive grid
+   --------------------------------------------------------- */
+
+.hero-grid {
+  --hero-cell-size: clamp(76px, 7.1vw, 102px);
+
+  display: grid;
+
+  /*
+   * auto-fill makes the number of columns responsive.
+   * Desktop approaches the original 102px grid.
+   * Mobile shrinks toward ~76px.
+   */
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--hero-cell-size), 1fr)
+  );
+
+  grid-auto-rows: var(--hero-cell-size);
+
+  width: calc(100% + var(--hero-cell-size));
+  left: calc(var(--hero-cell-size) * -0.5);
+
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------
+   Individual cells
+   --------------------------------------------------------- */
+
+.hero-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+
+  border-right: 1px solid
+    color-mix(in srgb, var(--foreground) 7%, transparent);
+
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--foreground) 7%, transparent);
+
+  overflow: hidden;
+}
+
+/*
+ * Very subtle technical noise/structure.
+ */
+.hero-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 49.5%,
+      color-mix(in srgb, var(--foreground) 3%, transparent) 50%,
+      transparent 50.5%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.5%,
+      color-mix(in srgb, var(--foreground) 3%, transparent) 50%,
+      transparent 50.5%
+    );
+
+  opacity: 0.35;
+}
+
+/* ---------------------------------------------------------
+   Cell animation base
+   --------------------------------------------------------- */
+
+.hero-cell-animation {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   1. Pulse
+   --------------------------------------------------------- */
+
+.hero-cell-pulse {
+  width: 42%;
+  height: 42%;
+
+  left: 29%;
+  top: 29%;
+
+  border: 1px solid var(--accent);
+
+  border-radius: 999px;
+
+  opacity: 0;
+
+  animation:
+    hero-pulse 4.8s ease-in-out infinite;
+}
+
+@keyframes hero-pulse {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+
+  35% {
+    opacity: 0.12;
+  }
+
+  50% {
+    opacity: 0.32;
+    transform: scale(1);
+  }
+
+  70% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+/* ---------------------------------------------------------
+   2. Scan
+   --------------------------------------------------------- */
+
+.hero-cell-scan {
+  left: 0;
+  top: -1px;
+
+  width: 100%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    transparent
+  );
+
+  opacity: 0;
+
+  animation:
+    hero-scan 4.2s linear infinite;
+}
+
+@keyframes hero-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.35;
+  }
+
+  80% {
+    opacity: 0.15;
+  }
+
+  100% {
+    transform: translateY(var(--hero-cell-size));
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------
+   3. Brackets
+   --------------------------------------------------------- */
+
+.hero-cell-brackets {
+  width: 36%;
+  height: 36%;
+
+  left: 32%;
+  top: 32%;
+
+  border-top: 1px solid var(--accent);
+  border-left: 1px solid var(--accent);
+
+  opacity: 0;
+
+  animation:
+    hero-brackets 5.5s ease-in-out infinite;
+}
+
+@keyframes hero-brackets {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.65) rotate(0);
+  }
+
+  45% {
+    opacity: 0.28;
+    transform: scale(1) rotate(0);
+  }
+
+  60% {
+    opacity: 0.15;
+    transform: scale(1.08) rotate(90deg);
+  }
+}
+
+/* ---------------------------------------------------------
+   4. Ping
+   --------------------------------------------------------- */
+
+.hero-cell-ping {
+  width: 5px;
+  height: 5px;
+
+  left: calc(50% - 2.5px);
+  top: calc(50% - 2.5px);
+
+  border-radius: 999px;
+
+  background: var(--accent);
+
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 15%, transparent),
+    0 0 12px color-mix(in srgb, var(--accent) 20%, transparent);
+
+  animation:
+    hero-ping 3.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes hero-ping {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  12% {
+    opacity: 0.45;
+  }
+
+  65% {
+    opacity: 0.12;
+    transform: scale(3.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(6);
+  }
+}
+
+/* ---------------------------------------------------------
+   5. Trace
+   --------------------------------------------------------- */
+
+.hero-cell-trace {
+  inset: 14%;
+
+  border: 1px solid var(--accent);
+
+  opacity: 0;
+
+  clip-path: inset(0 100% 100% 0);
+
+  animation:
+    hero-trace 5s ease-in-out infinite;
+}
+
+@keyframes hero-trace {
+  0%,
+  100% {
+    opacity: 0;
+    clip-path: inset(0 100% 100% 0);
+  }
+
+  20% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.3;
+    clip-path: inset(0 0 0 0);
+  }
+
+  70% {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------
+   6. Fade
+   --------------------------------------------------------- */
+
+.hero-cell-fade {
+  inset: 0;
+
+  background: var(--accent-soft);
+
+  opacity: 0;
+
+  animation:
+    hero-fade 6.5s ease-in-out infinite;
+}
+
+@keyframes hero-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  45% {
+    opacity: 0.18;
+  }
+
+  60% {
+    opacity: 0.05;
+  }
+}
+
+/* ---------------------------------------------------------
+   7. Orbit
+   --------------------------------------------------------- */
+
+.hero-cell-orbit {
+  width: 44%;
+  height: 44%;
+
+  left: 28%;
+  top: 28%;
+
+  border: 1px solid transparent;
+  border-top-color: var(--accent);
+
+  border-radius: 999px;
+
+  opacity: 0;
+
+  animation:
+    hero-orbit 4s linear infinite;
+}
+
+@keyframes hero-orbit {
+  0% {
+    opacity: 0;
+    transform: rotate(0deg) scale(0.7);
+  }
+
+  15% {
+    opacity: 0.3;
+  }
+
+  80% {
+    opacity: 0.18;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+/* ---------------------------------------------------------
+   Marker
+   --------------------------------------------------------- */
+
+.hero-cell-marker {
+  position: absolute;
+
+  width: 3px;
+  height: 3px;
+
+  left: 8px;
+  top: 8px;
+
+  border-radius: 999px;
+
+  background: var(--foreground);
+
+  opacity: 0.12;
+
+  animation: hero-marker 3s ease-in-out infinite;
+}
+
+@keyframes hero-marker {
+  0%,
+  100% {
+    opacity: 0.04;
+  }
+
+  50% {
+    opacity: 0.22;
+  }
+}
+
+/* ---------------------------------------------------------
+   Main frame
+   --------------------------------------------------------- */
+
+.hero-frame {
+  position: absolute;
+
+  top: 90px;
+  left: 50%;
+
+  width: min(1335px, calc(100% - 32px));
+
+  height: calc(100% - 90px);
+
+  transform: translateX(-50%);
+
+  border-left: 1px solid
+    color-mix(in srgb, var(--foreground) 9%, transparent);
+
+  border-right: 1px solid
+    color-mix(in srgb, var(--foreground) 9%, transparent);
+
+  z-index: 5;
+
+  pointer-events: none;
+}
+
+.hero-frame-inner {
+  position: absolute;
+
+  inset: 0;
+
+  border-top: 1px solid
+    color-mix(in srgb, var(--foreground) 9%, transparent);
+
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--foreground) 9%, transparent);
+}
+
+/* ---------------------------------------------------------
+   Frame markers
+   --------------------------------------------------------- */
+
+.hero-frame-marker {
+  position: absolute;
+
+  width: 11px;
+  height: 11px;
+
+  top: 84px;
+
+  border: 1px solid
+    color-mix(in srgb, var(--foreground) 12%, transparent);
+
+  background: var(--background);
+}
+
+.hero-frame-marker-left {
+  left: -6px;
+}
+
+.hero-frame-marker-right {
+  right: -6px;
+}
+
+/* ---------------------------------------------------------
+   Desktop coordinate guides
+   --------------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  .hero-background::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 90px;
+
+    width: 102px;
+    height: calc(100% - 90px);
+
+    transform: translateX(-50%);
+
+    border-left: 1px solid
+      color-mix(in srgb, var(--foreground) 3%, transparent);
+
+    border-right: 1px solid
+      color-mix(in srgb, var(--foreground) 3%, transparent);
+
+    pointer-events: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   Mobile
+   --------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .hero-grid {
+    --hero-cell-size: 78px;
+  }
+
+  .hero-frame {
+    width: calc(100% - 24px);
+    top: 72px;
+    height: calc(100% - 72px);
+  }
+
+  .hero-frame-marker {
+    top: 66px;
+  }
+}
+
+/* ---------------------------------------------------------
+   Reduced motion
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cell-animation,
+  .hero-cell-marker {
+    animation: none !important;
+  }
+
+  .hero-cell-pulse,
+  .hero-cell-scan,
+  .hero-cell-brackets,
+  .hero-cell-ping,
+  .hero-cell-trace,
+  .hero-cell-fade,
+  .hero-cell-orbit,
+  .hero-cell-marker {
+    opacity: 0 !important;
+  }
 }
