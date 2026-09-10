@@ -1,3 +1,6 @@
+import { NeuralTransform, TransformAnimation } from "./hero-animations";
+import { AsciiFluid } from "./ascii-fluid";
+
 const cornerPath =
   "M11 1L11 11L10 11L10 7C10 3.68629 7.31371 1 4 1L0 1L0 0L11 0Z";
 
@@ -7,10 +10,10 @@ function Corner({
   position: "tl" | "tr" | "bl" | "br";
 }) {
   const classes = {
-    tl: "top-0 left-0",
-    tr: "top-0 right-0 rotate-90",
-    bl: "bottom-0 left-0 -rotate-90",
-    br: "bottom-0 right-0 rotate-180",
+    tl: "top-0 left-0 -rotate-90",
+    tr: "top-0 right-0 rotate-0",
+    bl: "bottom-0 left-0 rotate-180",
+    br: "bottom-0 right-0 rotate-90",
   };
 
   return (
@@ -55,22 +58,6 @@ export function HeroBackground() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      {/* =========================================================
-          OUTER PAGE GRID
-      ========================================================= */}
-
-      <div
-        className="
-          absolute inset-0
-          opacity-70
-          bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)]
-          bg-[size:102px_102px]
-        "
-      />
-
-      {/* =========================================================
-          MAIN FRAME
-      ========================================================= */}
 
       <div
         className="
@@ -86,151 +73,97 @@ export function HeroBackground() {
         <div className="absolute inset-y-0 left-0 w-px bg-border" />
         <div className="absolute inset-y-0 right-0 w-px bg-border" />
 
+        
         {/* =====================================================
-            102px GRID STRUCTURE
+            OUTSIDE SQUARES
         ===================================================== */}
 
-        {/* horizontal */}
-        <div className="absolute left-0 right-0 top-[102px] h-px bg-border" />
-        <div className="absolute left-0 right-0 top-[203px] h-px bg-border" />
-        <div className="absolute left-0 right-0 top-[304px] h-px bg-border" />
-        <div className="absolute left-0 right-0 top-[405px] h-px bg-border" />
-        <div className="absolute left-0 right-0 top-[506px] h-px bg-border" />
+        <CurvyBox className="left-[-121.545px] top-0 w-[121.545px] h-[243.09px]" />
+        <CurvyBox className="left-[-121.545px] top-[243.09px] w-[121.545px] h-[243.09px]" />
+        <CurvyBox className="left-[-121.545px] top-[486.18px] w-[121.545px] h-[243.09px]" />
 
-        {/* vertical */}
-        <div className="absolute inset-y-0 left-[102px] w-px bg-border/60" />
-        <div className="absolute inset-y-0 left-[203px] w-px bg-border/60" />
-        <div className="absolute inset-y-0 left-[304px] w-px bg-border/60" />
+        <CurvyBox className="right-[-121.545px] top-0 w-[121.545px] h-[243.09px]" />
+        <CurvyBox className="right-[-121.545px] top-[243.09px] w-[121.545px] h-[243.09px]" />
+        <CurvyBox className="right-[-121.545px] top-[486.18px] w-[121.545px] h-[243.09px]" />
 
-        <div className="absolute inset-y-0 right-[102px] w-px bg-border/60" />
-        <div className="absolute inset-y-0 right-[203px] w-px bg-border/60" />
-        <div className="absolute inset-y-0 right-[304px] w-px bg-border/60" />
+        <CurvyBox className="left-[-243.09px] top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[-243.09px] top-[121.545px] w-[121.545px] h-[486.18px]" />
+        <CurvyBox className="left-[-243.09px] top-[607.725px] w-[121.545px] h-[121.545px]" />
 
-        {/* =====================================================
-            OUTER CURVED FRAME
-        ===================================================== */}
-
-        <CurvyBox
-          className="
-            left-[-1px]
-            right-[-1px]
-            top-[102px]
-            h-[calc(100%-102px)]
-            border-x
-            border-y-0
-          "
-        />
+        <CurvyBox className="right-[-243.09px] top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="right-[-243.09px] top-[121.545px] w-[121.545px] h-[486.18px]" />
+        <CurvyBox className="right-[-243.09px] top-[607.725px] w-[121.545px] h-[121.545px]" />
 
         {/* =====================================================
-            LEFT / RIGHT SQUARES
+            INSIDE SQUARES
         ===================================================== */}
+        <CurvyBox className="left-0 top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[121.545px] top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[243.09px] top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[364.635px] top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[486.18px] top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[607.725px] top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[729.27px] top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[850.815px] top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[972.36px] top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[1093.905px] top-0 w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[1215.45px] top-0 w-[121.545px] h-[121.545px]" />
 
-        <CurvyBox
-          className="
-            left-0
-            top-[102px]
-            h-[102px]
-            w-[102px]
-          "
-        />
 
-        <CurvyBox
-          className="
-            right-0
-            top-[102px]
-            h-[102px]
-            w-[102px]
-          "
-        />
+        <CurvyBox className="left-0 top-[121.545px] w-[121.545px] h-[121.545px]">
+          <div className="absolute inset-4">
+            <TransformAnimation />
+          </div>
+        </CurvyBox>
+        <CurvyBox className="left-[121.545px] top-[121.545px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[1093.905px] top-[121.545px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[1215.45px] top-[121.545px] w-[121.545px] h-[121.545px]" />
 
-        {/* =====================================================
-            SECOND ROW
-        ===================================================== */}
 
-        <CurvyBox
-          className="
-            left-[102px]
-            top-[203px]
-            h-[102px]
-            w-[102px]
-          "
-        />
+        <CurvyBox className="left-0 top-[243.09px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[121.545px] top-[243.09px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[1093.905px] top-[243.09px] w-[121.545px] h-[121.545px]">
+          <div className="absolute inset-4">
+            <NeuralTransform />
+          </div>
+        </CurvyBox>
+        <CurvyBox className="left-[1215.45px] top-[243.09px] w-[121.545px] h-[121.545px]" />
 
-        <CurvyBox
-          className="
-            right-[102px]
-            top-[203px]
-            h-[102px]
-            w-[102px]
-          "
-        />
 
-        {/* =====================================================
-            THIRD ROW
-        ===================================================== */}
+        <CurvyBox className="left-0 top-[364.635px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[121.545px] top-[364.635px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[1093.905px] top-[364.635px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[1215.45px] top-[364.635px] w-[121.545px] h-[121.545px]" />
 
-        <CurvyBox
-          className="
-            left-[203px]
-            top-[304px]
-            h-[102px]
-            w-[203px]
-          "
-        />
 
-        <CurvyBox
-          className="
-            right-[203px]
-            top-[304px]
-            h-[102px]
-            w-[203px]
-          "
-        />
+        <CurvyBox className="left-0 top-[486.18px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[121.545px] top-[486.18px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[1093.905px] top-[486.18px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[1215.45px] top-[486.18px] w-[121.545px] h-[121.545px]" />
 
-        {/* =====================================================
-            INNER CENTRAL FRAME
-        ===================================================== */}
 
-        <div
-          className="
-            absolute
-            left-1/2
-            top-[102px]
-            h-[calc(100%-102px)]
-            w-[min(708px,calc(100%-408px))]
-            -translate-x-1/2
-            border-x
-            border-border
-          "
-        >
-          {/* top */}
-          <div className="absolute left-0 right-0 top-0 h-px bg-border" />
 
-          {/* inner horizontal divisions */}
-          <div className="absolute left-0 right-0 top-[102px] h-px bg-border/50" />
-          <div className="absolute left-0 right-0 top-[203px] h-px bg-border/50" />
-          <div className="absolute left-0 right-0 top-[304px] h-px bg-border/50" />
-          <div className="absolute left-0 right-0 top-[405px] h-px bg-border/50" />
+        <CurvyBox className="left-0 top-[607.725px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[121.545px] top-[607.725px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[243.09px] top-[607.725px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[364.635px] top-[607.725px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[486.18px] top-[607.725px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[607.725px] top-[607.725px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[729.27px] top-[607.725px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[850.815px] top-[607.725px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[972.36px] top-[607.725px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[1093.905px] top-[607.725px] w-[121.545px] h-[121.545px]" />
+        <CurvyBox className="left-[1215.45px] top-[607.725px] w-[121.545px] h-[121.545px]" /> 
 
-          {/* central corner treatment */}
-          <Corner position="tl" />
-          <Corner position="tr" />
-        </div>
+        <CurvyBox className="left-[243.09px] top-[121.545px] w-[850.815px] h-[486.18px]">
+          <div className="absolute inset-4">
+            <AsciiFluid />
+          </div>
+        </CurvyBox>
+
       </div>
 
-      {/* =========================================================
-          SMALL TECHNICAL MARKS
-      ========================================================= */}
 
-      <div className="absolute left-[calc(50%-520px)] top-[190px] hidden h-3 w-3 lg:block">
-        <span className="absolute left-0 top-0 h-px w-3 bg-border" />
-        <span className="absolute left-0 top-0 h-3 w-px bg-border" />
-      </div>
-
-      <div className="absolute right-[calc(50%-520px)] top-[190px] hidden h-3 w-3 lg:block">
-        <span className="absolute right-0 top-0 h-px w-3 bg-border" />
-        <span className="absolute right-0 top-0 h-3 w-px bg-border" />
-      </div>
 
       {/* Bottom fade */}
       <div

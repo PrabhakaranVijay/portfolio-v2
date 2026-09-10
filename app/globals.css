@@ -627,3 +627,1573 @@ a:focus-visible {
     opacity: 0 !important;
   }
 }
+
+/* =========================================================
+   API PROFILE / PORTFOLIO API
+   ========================================================= */
+
+.api-main {
+  display: grid;
+  grid-template-columns: 51.1% 48.9%;
+  min-height: 540px;
+  position: relative;
+
+  background: var(--background);
+  border: 1px solid var(--border);
+}
+
+
+/* =========================================================
+   LEFT — GET REQUEST
+   ========================================================= */
+
+.api-request-pane {
+  min-width: 0;
+
+  padding: 68px 62px 62px 74px;
+
+  border-right: 1px solid var(--border);
+
+  background: var(--background);
+}
+
+.api-request-content {
+  width: 100%;
+  max-width: 790px;
+}
+
+
+/* =========================================================
+   TAGS
+   ========================================================= */
+
+.api-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+  padding: 0 12px;
+
+  border-radius: 10px;
+
+  background: var(--surface-elevated);
+  color: var(--foreground-muted);
+
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 18px;
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+.api-request-heading {
+  margin-bottom: 27px;
+}
+
+
+/* =========================================================
+   REQUEST CARD
+   ========================================================= */
+
+.api-request-card {
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: 17px;
+
+  background: var(--surface);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.025);
+}
+
+
+/* Header */
+
+.api-request-card-head {
+  height: 52px;
+
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  border-bottom: 1px solid var(--border);
+
+  background: var(--surface);
+}
+
+.api-request-method {
+  color: var(--accent);
+
+  font-family: var(--font-geist-mono), monospace;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.api-request-label {
+  color: var(--foreground-muted);
+
+  font-family: var(--font-geist-mono), monospace;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  letter-spacing: 0.8px;
+}
+
+
+/* =========================================================
+   GET INPUT
+   ========================================================= */
+
+.api-request-input-row {
+  display: flex;
+  align-items: center;
+
+  padding: 22px;
+}
+
+
+/* GET label */
+
+.api-method-big {
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 17px;
+
+  border: 2px solid var(--border);
+  border-right: 0;
+
+  border-radius: 13px 0 0 13px;
+
+  background: var(--surface-elevated);
+
+  color: var(--accent);
+
+  font-family: var(--font-geist-mono), monospace;
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+
+/* Endpoint */
+
+.api-endpoint-input {
+  min-width: 0;
+  flex: 1;
+
+  height: 55px;
+
+  padding: 0 17px;
+
+  border: 2px solid var(--border);
+
+  outline: none;
+
+  background: var(--surface);
+
+  color: var(--foreground);
+
+  font-family: var(--font-geist-mono), monospace;
+
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.api-endpoint-input:focus {
+  border-color: var(--accent);
+
+  box-shadow:
+    0 0 0 3px var(--accent-soft);
+}
+
+
+/* Send */
+
+.api-send-button {
+  height: 55px;
+
+  padding: 0 24px;
+
+  border: 0;
+
+  border-radius: 0 13px 13px 0;
+
+  background: var(--accent);
+
+  color: #fff;
+
+  cursor: pointer;
+
+  font-family: var(--font-geist-sans), sans-serif;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  transition:
+    transform 150ms ease,
+    filter 150ms ease;
+}
+
+.api-send-button:hover {
+  filter: brightness(0.96);
+
+  transform: translateY(-1px);
+}
+
+.api-send-button:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   REQUEST META
+   ========================================================= */
+
+.api-request-meta {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 0 22px 19px;
+
+  color: var(--foreground-muted);
+
+  font-family: var(--font-geist-mono), monospace;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.api-request-meta span:nth-child(2),
+.api-request-meta span:nth-child(4) {
+  opacity: 0.4;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.api-request-description {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 22px;
+
+  margin-top: 47px;
+}
+
+.api-request-description p {
+  max-width: 430px;
+
+  margin: 7px 0 0;
+
+  color: var(--foreground-muted);
+
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.api-request-description strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   TRY IT
+   ========================================================= */
+
+.api-request-example {
+  display: flex;
+  align-items: center;
+
+  gap: 22px;
+
+  margin-top: 39px;
+}
+
+.api-mini-request {
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 0 15px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 11px;
+
+  background: var(--surface);
+
+  color: var(--accent);
+
+  cursor: pointer;
+
+  font-family: var(--font-geist-mono), monospace;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.api-mini-request:hover {
+  background: var(--surface-elevated);
+  transform: translateY(-1px);
+}
+
+.api-mini-request code {
+  color: var(--foreground);
+
+  font-family: var(--font-geist-mono), monospace;
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.api-mini-arrow {
+  color: var(--foreground-muted);
+  font-size: 18px;
+}
+
+
+/* =========================================================
+   RIGHT — RESPONSE
+   ========================================================= */
+
+.api-response-pane {
+  min-width: 0;
+
+  position: relative;
+
+  background: var(--background);
+}
+
+.api-response-window {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  background: var(--surface);
+
+  border-left: 1px solid var(--border);
+
+  border-radius: 15px 0 0 0;
+
+  box-shadow:
+    -10px 0 24px rgba(0, 0, 0, 0.015);
+}
+
+
+/* =========================================================
+   CODE HEADER
+   ========================================================= */
+
+.api-code-head {
+  height: 71px;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 27px;
+
+  border-bottom: 1px solid var(--border);
+
+  background: var(--surface);
+}
+
+
+/* Dots */
+
+.api-code-dots {
+  display: flex;
+  gap: 18px;
+}
+
+.api-code-dots span {
+  width: 21px;
+  height: 21px;
+
+  border: 1.8px solid var(--border);
+
+  border-radius: 50%;
+}
+
+
+/* JSON label */
+
+.api-code-title {
+  color: var(--foreground-muted);
+
+  font-family: var(--font-geist-mono), monospace;
+
+  font-size: 19px;
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.api-response-status {
+  position: absolute;
+
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  transform: translateX(-50%);
+
+  color: var(--foreground-muted);
+
+  font-family: var(--font-geist-mono), monospace;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.api-status-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--accent);
+}
+
+
+/* =========================================================
+   JSON BODY
+   ========================================================= */
+
+.api-code-body {
+  height: calc(100% - 71px);
+
+  padding: 31px 32px;
+
+  overflow: auto;
+
+  background: var(--surface);
+}
+
+.api-code-body pre {
+  margin: 0;
+
+  color: var(--code);
+
+  font-family: var(--font-geist-mono), monospace;
+
+  font-size: 18px;
+
+  line-height: 1.75;
+
+  white-space: pre-wrap;
+}
+
+
+/* =========================================================
+   RESPONSE BADGE
+   ========================================================= */
+
+.api-response-badge {
+  position: absolute;
+
+  right: 29px;
+  bottom: 26px;
+
+  z-index: 5;
+
+  min-height: 52px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 0 21px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 30px;
+
+  background: var(--surface);
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.025);
+
+  color: var(--foreground);
+
+  font-family: var(--font-geist-sans), sans-serif;
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.api-check {
+  width: 25px;
+  height: 25px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--accent);
+
+  color: #fff;
+
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .api-main {
+    grid-template-columns: 1fr;
+  }
+
+  .api-request-pane {
+    border-right: 0;
+
+    border-bottom: 1px solid var(--border);
+  }
+
+  .api-response-pane {
+    min-height: 540px;
+  }
+
+  .api-response-window {
+    position: relative;
+
+    min-height: 540px;
+  }
+}
+
+
+@media (max-width: 650px) {
+
+  .api-request-pane {
+    padding: 40px 24px;
+  }
+
+  .api-request-input-row {
+    padding: 15px;
+
+    flex-wrap: wrap;
+  }
+
+  .api-method-big {
+    width: 70px;
+  }
+
+  .api-endpoint-input {
+    width: calc(100% - 70px);
+  }
+
+  .api-send-button {
+    width: 100%;
+
+    margin-top: 10px;
+
+    border-radius: 12px;
+  }
+
+  .api-request-description,
+  .api-request-example {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .api-code-body {
+    padding: 25px 20px;
+  }
+
+  .api-code-body pre {
+    font-size: 13px;
+  }
+}
+
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+.dark .api-request-card,
+.dark .api-response-window,
+.dark .api-code-head,
+.dark .api-code-body,
+.dark .api-mini-request {
+  box-shadow: none;
+}
+
+.dark .api-request-card-head {
+  background: var(--surface-elevated);
+}
+
+.dark .api-method-big {
+  background: var(--surface-elevated);
+}
+
+
+/* =========================================================
+   API BROWSER OUTER FRAME
+   ========================================================= */
+
+.api-browser {
+  width: 100%;
+  position: relative;
+
+  border: 1px solid var(--border);
+
+  border-radius: 28px 28px 0 0;
+
+  background: var(--surface);
+
+  overflow: hidden;
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.025);
+}
+
+
+/* =========================================================
+   BROWSER CHROME
+   ========================================================= */
+
+.api-browser-chrome {
+  height: 86px;
+
+  position: relative;
+
+  border-bottom: 1px solid var(--border);
+
+  background: var(--surface);
+}
+
+
+/* Browser dots */
+
+.api-chrome-dots {
+  position: absolute;
+
+  left: 28px;
+  top: 28px;
+
+  display: flex;
+  gap: 14px;
+}
+
+.api-chrome-dots span {
+  width: 18px;
+  height: 18px;
+
+  border: 1.7px solid var(--border);
+
+  border-radius: 50%;
+}
+
+
+/* Address bar */
+
+.api-address-bar {
+  position: absolute;
+
+  left: 138px;
+  top: 17px;
+
+  width: 362px;
+  height: 61px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 18px 18px 18px 0;
+
+  background: var(--surface);
+}
+
+.api-address-circle {
+  position: absolute;
+
+  left: 16px;
+  top: 15px;
+
+  width: 28px;
+  height: 28px;
+
+  border: 1.5px solid var(--border);
+
+  border-radius: 50%;
+}
+
+.api-address-line {
+  position: absolute;
+
+  left: 58px;
+  top: 26px;
+
+  width: 110px;
+  height: 13px;
+
+  border: 1.5px solid var(--border);
+
+  border-radius: 10px;
+}
+
+
+/* Right browser controls */
+
+.api-browser-actions {
+  position: absolute;
+
+  right: 28px;
+  top: 25px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+.api-browser-actions span:first-child {
+  width: 29px;
+  height: 29px;
+
+  border: 1.7px solid var(--border);
+
+  border-radius: 50%;
+}
+
+.api-browser-actions span:last-child {
+  width: 76px;
+  height: 28px;
+
+  border: 1.7px solid var(--border);
+
+  border-radius: 15px;
+}
+
+
+/* =========================================================
+   INNER WEBSITE FRAME
+   ========================================================= */
+
+.api-site-frame {
+  margin: 0 20px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 18px 18px 0 0;
+
+  background: var(--surface);
+}
+
+
+/* =========================================================
+   WEBSITE NAVIGATION
+   ========================================================= */
+
+.api-site-nav {
+  height: 109px;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    auto
+    1fr;
+
+  align-items: center;
+
+  padding: 0 48px;
+
+  border-bottom: 1px solid var(--border);
+
+  background: var(--surface);
+}
+
+
+/* Left */
+
+.api-nav-left {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.api-nav-circle {
+  width: 40px;
+  height: 40px;
+
+  border: 2px solid var(--border);
+
+  border-radius: 50%;
+}
+
+.api-nav-line {
+  width: 112px;
+  height: 23px;
+
+  border: 2px solid var(--border);
+
+  border-radius: 14px;
+}
+
+
+/* Center */
+
+.api-nav-center {
+  display: flex;
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 16px;
+}
+
+.api-nav-placeholder {
+  width: 112px;
+  height: 30px;
+
+  border: 2px solid var(--border);
+
+  border-radius: 16px;
+}
+
+
+/* Right */
+
+.api-nav-right {
+  display: flex;
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 34px;
+}
+
+.api-nav-line-right {
+  width: 126px;
+}
+
+
+/* Navigation labels */
+
+.api-nav-tag {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+
+  padding: 0 12px;
+
+  border-radius: 10px;
+
+  background: var(--surface-elevated);
+
+  color: var(--foreground-muted);
+
+  font-family:
+    var(--font-geist-mono),
+    monospace;
+
+  font-size: 18px;
+
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   API MAIN
+   ========================================================= */
+
+.api-main {
+  display: grid;
+
+  grid-template-columns:
+    51.1%
+    48.9%;
+
+  min-height: 540px;
+
+  position: relative;
+
+  background: var(--background);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .api-site-nav {
+    padding: 0 25px;
+  }
+
+  .api-nav-center {
+    display: none;
+  }
+
+  .api-main {
+    grid-template-columns: 1fr;
+  }
+
+  .api-request-pane {
+    border-right: 0;
+
+    border-bottom:
+      1px solid var(--border);
+  }
+
+  .api-response-pane {
+    min-height: 540px;
+  }
+
+  .api-response-window {
+    position: relative;
+
+    min-height: 540px;
+  }
+}
+
+
+@media (max-width: 650px) {
+
+  .api-browser {
+    border-radius: 18px 18px 0 0;
+  }
+
+  .api-browser-chrome {
+    height: 60px;
+  }
+
+  .api-address-bar {
+    display: none;
+  }
+
+  .api-chrome-dots {
+    top: 20px;
+  }
+
+  .api-browser-actions {
+    top: 16px;
+  }
+
+  .api-site-frame {
+    margin: 0 8px;
+  }
+
+  .api-site-nav {
+    height: 75px;
+  }
+
+  .api-nav-left .api-nav-line,
+  .api-nav-right .api-nav-line {
+    display: none;
+  }
+
+  .api-request-pane {
+    padding: 40px 24px;
+  }
+}
+
+
+@keyframes fadeDot {
+  0%,
+  12% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  18%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes matrix2 {
+  0%,
+  15% {
+    opacity: 0;
+    transform: scale(0.2);
+    transform-origin: center;
+  }
+
+  20%,
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  42%,
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes matrix4 {
+  0%,
+  35% {
+    opacity: 0;
+    transform: scale(0.5);
+    transform-origin: center;
+  }
+
+  42%,
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  62%,
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes code {
+  0%,
+  55% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  62%,
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  85%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes dots {
+  0%,
+  85% {
+    opacity: 0;
+  }
+
+  90%,
+  98% {
+    opacity: 0.45;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   BASE
+========================================================= */
+
+.nt-node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.nt-line {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+
+/* =========================================================
+   NODE 0
+   This is the main node.
+
+   DOT
+      ↓
+   BIG BOX
+      ↓
+   TREE ROOT
+      ↓
+   NEURAL NODE
+      ↓
+   DOT
+========================================================= */
+
+.nt-node-0 {
+  animation:
+    ntNode0 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes ntNode0 {
+  /* center dot */
+  0% {
+    x: 76px;
+    y: 76px;
+    width: 8px;
+    height: 8px;
+    rx: 4px;
+  }
+
+  /* expand into BIG BOX */
+  8% {
+    x: 50px;
+    y: 50px;
+    width: 60px;
+    height: 60px;
+    rx: 5px;
+  }
+
+  /* contract into tree root */
+  22% {
+    x: 76px;
+    y: 34px;
+    width: 8px;
+    height: 8px;
+    rx: 2px;
+  }
+
+  /* remain tree root */
+  34% {
+    x: 76px;
+    y: 34px;
+  }
+
+  /* move into neural network */
+  48% {
+    x: 76px;
+    y: 38px;
+  }
+
+  /* neural */
+  65% {
+    x: 76px;
+    y: 38px;
+  }
+
+  /* collapse toward center */
+  88% {
+    x: 76px;
+    y: 76px;
+    width: 8px;
+    height: 8px;
+    rx: 4px;
+  }
+
+  100% {
+    x: 76px;
+    y: 76px;
+  }
+}
+
+
+/* =========================================================
+   TREE / NEURAL NODES
+
+   Every node starts at the previous structure's position
+   and MOVES to the next one.
+========================================================= */
+
+.nt-node-1 {
+  animation: ntNode1 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes ntNode1 {
+  0%,
+  20% {
+    x: 76px;
+    y: 76px;
+    width: 8px;
+    height: 8px;
+  }
+
+  /* become left tree node */
+  28% {
+    x: 58px;
+    y: 74px;
+  }
+
+  38% {
+    x: 58px;
+    y: 74px;
+  }
+
+  /* move to neural left */
+  48% {
+    x: 41px;
+    y: 48px;
+  }
+
+  68% {
+    x: 41px;
+    y: 48px;
+  }
+
+  /* collapse */
+  88% {
+    x: 76px;
+    y: 76px;
+  }
+
+  100% {
+    x: 76px;
+    y: 76px;
+  }
+}
+
+
+.nt-node-2 {
+  animation: ntNode2 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes ntNode2 {
+  0%,
+  20% {
+    x: 76px;
+    y: 76px;
+  }
+
+  /* right tree node */
+  28% {
+    x: 94px;
+    y: 74px;
+  }
+
+  38% {
+    x: 94px;
+    y: 74px;
+  }
+
+  /* neural right */
+  48% {
+    x: 111px;
+    y: 48px;
+  }
+
+  68% {
+    x: 111px;
+    y: 48px;
+  }
+
+  /* collapse */
+  88% {
+    x: 76px;
+    y: 76px;
+  }
+
+  100% {
+    x: 76px;
+    y: 76px;
+  }
+}
+
+
+/* =========================================================
+   LOWER TREE NODES
+========================================================= */
+
+.nt-node-3 {
+  animation: ntNode3 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes ntNode3 {
+  0%,
+  40% {
+    x: 76px;
+    y: 76px;
+  }
+
+  /* split outward */
+  43% {
+    x: 43px;
+    y: 102px;
+  }
+
+  /* neural */
+  48% {
+    x: 76px;
+    y: 104px;
+  }
+
+  68% {
+    x: 76px;
+    y: 104px;
+  }
+
+  88% {
+    x: 76px;
+    y: 76px;
+  }
+
+  100% {
+    x: 76px;
+    y: 76px;
+  }
+}
+
+
+.nt-node-4 {
+  animation: ntNode4 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes ntNode4 {
+  0%,
+  40% {
+    x: 76px;
+    y: 76px;
+  }
+
+  43% {
+    x: 65px;
+    y: 102px;
+  }
+
+  48% {
+    x: 76px;
+    y: 76px;
+  }
+
+  68% {
+    x: 76px;
+    y: 76px;
+  }
+
+  88% {
+    x: 76px;
+    y: 76px;
+  }
+
+  100% {
+    x: 76px;
+    y: 76px;
+  }
+}
+
+
+.nt-node-5 {
+  animation: ntNode5 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes ntNode5 {
+  0%,
+  40% {
+    x: 76px;
+    y: 76px;
+  }
+
+  43% {
+    x: 87px;
+    y: 102px;
+  }
+
+  48% {
+    x: 76px;
+    y: 76px;
+  }
+
+  68% {
+    x: 76px;
+    y: 76px;
+  }
+
+  88% {
+    x: 76px;
+    y: 76px;
+  }
+
+  100% {
+    x: 76px;
+    y: 76px;
+  }
+}
+
+
+.nt-node-6 {
+  animation: ntNode6 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes ntNode6 {
+  0%,
+  40% {
+    x: 76px;
+    y: 76px;
+  }
+
+  43% {
+    x: 109px;
+    y: 102px;
+  }
+
+  48% {
+    x: 111px;
+    y: 104px;
+  }
+
+  68% {
+    x: 111px;
+    y: 104px;
+  }
+
+  88% {
+    x: 76px;
+    y: 76px;
+  }
+
+  100% {
+    x: 76px;
+    y: 76px;
+  }
+}
+
+
+/* =========================================================
+   LINES
+========================================================= */
+
+.nt-tree-line {
+  animation:
+    ntTreeLine 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes ntTreeLine {
+  0%,
+  18% {
+    stroke-dashoffset: 100;
+  }
+
+  24%,
+  40% {
+    stroke-dashoffset: 0;
+  }
+
+  44% {
+    stroke-dashoffset: 100;
+  }
+
+  100% {
+    stroke-dashoffset: 100;
+  }
+}
+
+
+.nt-tree2-line {
+  animation:
+    ntTree2Line 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes ntTree2Line {
+  0%,
+  36% {
+    stroke-dashoffset: 100;
+  }
+
+  43%,
+  60% {
+    stroke-dashoffset: 0;
+  }
+
+  65% {
+    stroke-dashoffset: 100;
+  }
+
+  100% {
+    stroke-dashoffset: 100;
+  }
+}
+
+
+.nt-neural-lines .nt-line {
+  animation:
+    ntNeuralLine 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes ntNeuralLine {
+  0%,
+  58% {
+    stroke-dashoffset: 100;
+  }
+
+  64%,
+  78% {
+    stroke-dashoffset: 0;
+  }
+
+  86% {
+    stroke-dashoffset: 100;
+  }
+
+  100% {
+    stroke-dashoffset: 100;
+  }
+}
+
+
+/* =========================================================
+   FINAL DOT
+========================================================= */
+
+.nt-final-dot {
+  animation: ntFinalDot 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes ntFinalDot {
+  0%,
+  82% {
+    transform: scale(0);
+  }
+
+  90% {
+    transform: scale(1);
+  }
+
+  96% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(0);
+  }
+}
