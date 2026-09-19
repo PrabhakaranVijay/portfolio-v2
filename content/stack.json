@@ -1,0 +1,282 @@
+{
+  "categories": {
+    "CORE": {
+      "title": "Core",
+      "subtitle": "Languages that form the foundation of my systems.",
+      "items": [
+        {
+          "id": "python",
+          "name": "Python",
+          "type": "Language",
+          "description": "Primary language for AI/ML, automation, data processing and backend development."
+        },
+        {
+          "id": "typescript",
+          "name": "TypeScript",
+          "type": "Language",
+          "description": "Typed JavaScript used for building reliable frontend and full-stack applications."
+        },
+        {
+          "id": "javascript",
+          "name": "JavaScript",
+          "type": "Language",
+          "description": "Core language for web applications and JavaScript runtime development."
+        },
+        {
+          "id": "java",
+          "name": "Java",
+          "type": "Language",
+          "description": "Used for backend and enterprise application development."
+        },
+        {
+          "id": "sql",
+          "name": "SQL",
+          "type": "Language",
+          "description": "Used for relational data querying, modelling and database operations."
+        }
+      ],
+      "connections": [
+        ["python", "typescript"],
+        ["python", "javascript"],
+        ["typescript", "java"],
+        ["typescript", "sql"],
+        ["javascript", "sql"]
+      ]
+    },
+
+    "AI / ML": {
+      "title": "AI / ML",
+      "subtitle": "Tools for building, evaluating and observing intelligent systems.",
+      "items": [
+        {
+          "id": "pytorch",
+          "name": "PyTorch",
+          "type": "Deep Learning",
+          "description": "Deep learning framework used for model development, experimentation and computer vision."
+        },
+        {
+          "id": "tensorflow",
+          "name": "TensorFlow",
+          "type": "Deep Learning",
+          "description": "Machine learning framework for training and deploying models."
+        },
+        {
+          "id": "huggingface",
+          "name": "HuggingFace",
+          "type": "Models",
+          "description": "Transformer models and tooling for NLP, LLM and multimodal applications."
+        },
+        {
+          "id": "langchain",
+          "name": "LangChain",
+          "type": "LLM",
+          "description": "Framework for composing LLM applications, retrieval pipelines and agents."
+        },
+        {
+          "id": "hermes",
+          "name": "Hermes Agent",
+          "type": "Agents",
+          "description": "Agentic AI tooling and experimentation."
+        },
+        {
+          "id": "mlflow",
+          "name": "MLflow",
+          "type": "MLOps",
+          "description": "Experiment tracking and machine learning lifecycle management."
+        },
+        {
+          "id": "langfuse",
+          "name": "Langfuse",
+          "type": "Observability",
+          "description": "Tracing, monitoring and observability for LLM applications."
+        },
+        {
+          "id": "ragas",
+          "name": "Ragas",
+          "type": "Evaluation",
+          "description": "Evaluation framework for retrieval augmented generation systems."
+        }
+      ],
+      "connections": [
+        ["langchain", "pytorch"],
+        ["langchain", "huggingface"],
+        ["langchain", "hermes"],
+        ["pytorch", "tensorflow"],
+        ["pytorch", "mlflow"],
+        ["huggingface", "ragas"],
+        ["hermes", "ragas"],
+        ["hermes", "langfuse"],
+        ["mlflow", "langfuse"]
+      ]
+    },
+
+    "APPLICATION": {
+      "title": "Application",
+      "subtitle": "Frontend and backend technologies used to turn ideas into products.",
+      "items": [
+        {
+          "id": "react",
+          "name": "React.js",
+          "type": "Frontend",
+          "description": "Component-based UI library used for interactive web applications."
+        },
+        {
+          "id": "next",
+          "name": "Next.js",
+          "type": "Full Stack",
+          "description": "React framework for production-grade full-stack applications."
+        },
+        {
+          "id": "tailwind",
+          "name": "Tailwind CSS",
+          "type": "Styling",
+          "description": "Utility-first CSS framework for building custom interfaces."
+        },
+        {
+          "id": "fastapi",
+          "name": "FastAPI",
+          "type": "Backend",
+          "description": "High-performance Python framework for building APIs."
+        },
+        {
+          "id": "spring",
+          "name": "Spring Boot",
+          "type": "Backend",
+          "description": "Java framework for production backend and enterprise applications."
+        },
+        {
+          "id": "node",
+          "name": "Node.js",
+          "type": "Runtime",
+          "description": "JavaScript runtime used for backend and server-side applications."
+        },
+        {
+          "id": "express",
+          "name": "Express.js",
+          "type": "Backend",
+          "description": "Minimal Node.js framework for APIs and web services."
+        },
+        {
+          "id": "rest",
+          "name": "REST APIs",
+          "type": "Architecture",
+          "description": "API architecture used for communication between services and applications."
+        }
+      ],
+      "connections": [
+        ["react", "next"],
+        ["react", "tailwind"],
+        ["next", "node"],
+        ["tailwind", "fastapi"],
+        ["fastapi", "spring"],
+        ["spring", "node"],
+        ["fastapi", "express"],
+        ["node", "express"],
+        ["node", "rest"],
+        ["spring", "rest"]
+      ]
+    },
+
+    "DATA": {
+      "title": "Data",
+      "subtitle": "Storage, caching and vector search infrastructure behind applications.",
+      "items": [
+        {
+          "id": "postgres",
+          "name": "PostgreSQL",
+          "type": "Database",
+          "description": "Relational database used for structured application data."
+        },
+        {
+          "id": "mysql",
+          "name": "MySQL",
+          "type": "Database",
+          "description": "Relational database for structured data and application workloads."
+        },
+        {
+          "id": "redis",
+          "name": "Redis",
+          "type": "Cache",
+          "description": "In-memory data store used for caching and fast data access."
+        },
+        {
+          "id": "pgvector",
+          "name": "PGvector",
+          "type": "Vector DB",
+          "description": "PostgreSQL extension for storing and querying vector embeddings."
+        }
+      ],
+      "connections": [
+        ["postgres", "pgvector"],
+        ["postgres", "mysql"],
+        ["postgres", "redis"],
+        ["pgvector", "redis"]
+      ]
+    },
+
+    "INFRA": {
+      "title": "Infrastructure",
+      "subtitle": "The tooling I use to ship, deploy and operate applications.",
+      "items": [
+        {
+          "id": "git",
+          "name": "Git",
+          "type": "Version Control",
+          "description": "Distributed version control for tracking and managing code."
+        },
+        {
+          "id": "github",
+          "name": "GitHub",
+          "type": "Collaboration",
+          "description": "Code hosting, collaboration and source management."
+        },
+        {
+          "id": "docker",
+          "name": "Docker",
+          "type": "Containers",
+          "description": "Containerization platform for reproducible application environments."
+        },
+        {
+          "id": "kubernetes",
+          "name": "Kubernetes",
+          "type": "Orchestration",
+          "description": "Container orchestration for deploying and scaling applications."
+        },
+        {
+          "id": "actions",
+          "name": "GitHub Actions",
+          "type": "CI/CD",
+          "description": "Automation platform for continuous integration and deployment."
+        },
+        {
+          "id": "nginx",
+          "name": "Nginx",
+          "type": "Web Server",
+          "description": "Web server and reverse proxy used in application infrastructure."
+        },
+        {
+          "id": "aws",
+          "name": "AWS",
+          "type": "Cloud",
+          "description": "Cloud infrastructure including ECS and S3."
+        },
+        {
+          "id": "ecs",
+          "name": "ECS",
+          "type": "Cloud",
+          "description": "AWS container service used for deploying containerized applications."
+        }
+      ],
+      "connections": [
+        ["git", "github"],
+        ["github", "docker"],
+        ["github", "actions"],
+        ["docker", "kubernetes"],
+        ["docker", "nginx"],
+        ["kubernetes", "aws"],
+        ["nginx", "aws"],
+        ["aws", "ecs"]
+      ]
+    }
+  }
+}

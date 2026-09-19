@@ -1,0 +1,12 @@
+{
+  "projects": [
+    {
+      "name": "Project One",
+      "type": "AI/ML"
+    },
+    {
+      "name": "Project Two",
+      "type": "Full Stack"
+    }
+  ]
+}

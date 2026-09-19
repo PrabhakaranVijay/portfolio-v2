@@ -1,0 +1,22 @@
+{
+  "apis": [
+    {
+      "method": "GET",
+      "path": "/prabhakaranvijay",
+      "description": "Get my public profile",
+      "file": "./profile.json"
+    },
+    {
+      "method": "GET",
+      "path": "/projects",
+      "description": "Get my projects",
+      "file": "./projects.json"
+    },
+    {
+      "method": "GET",
+      "path": "/experience",
+      "description": "Get my work experience",
+      "file": "./experience.json"
+    }
+  ]
+}
