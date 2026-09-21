@@ -2532,13 +2532,17 @@ body::after {
 ========================================================= */
 
 .stack-heading {
+  position: relative;
+  
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
 
   gap: 40px;
 
-  margin-bottom: 40px;
+  width: 100%;
+  margin-bottom: 50px;
+  text-align: center;
 }
 
 .stack-heading h2 {
@@ -2604,7 +2608,7 @@ body::after {
   color: var(--muted-foreground);
 
   font-family: var(--font-geist-mono);
-  font-size: 9px;
+  font-size: 13px;
   letter-spacing: 0.08em;
 }
 
@@ -2637,7 +2641,7 @@ body::after {
   text-align: left;
 
   font-family: var(--font-geist-mono);
-  font-size: 10px;
+  font-size: 12px;
 
   cursor: pointer;
 
@@ -2718,7 +2722,7 @@ body::after {
   color: var(--muted-foreground);
 
   font-family: var(--font-geist-mono);
-  font-size: 9px;
+  font-size: 16px;
 
   text-transform: uppercase;
 }
@@ -2739,7 +2743,7 @@ body::after {
   color: var(--muted-foreground);
 
   font-family: var(--font-geist-mono);
-  font-size: 9px;
+  font-size: 12px;
 
   cursor: pointer;
 
@@ -2775,6 +2779,8 @@ body::after {
 ========================================================= */
 
 .stack-graph-column {
+  position: relative;
+
   min-width: 0;
 
   border-right: 1px solid var(--border);
@@ -2798,7 +2804,7 @@ body::after {
   color: var(--muted-foreground);
 
   font-family: var(--font-geist-mono);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .stack-graph-header h3 {
@@ -2811,12 +2817,14 @@ body::after {
 }
 
 .stack-graph-subtitle {
-  max-width: 220px;
+  max-width: 300px;
 
   color: var(--muted-foreground);
 
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
+
+  padding-top: 14px;
 
   text-align: right;
 }
@@ -2856,6 +2864,16 @@ body::after {
 }
 
 
+/* ============================================================ 
+    GRAPH GRID / ATMOSPHERE 
+============================================================ */ 
+/* .stack-graph::before { 
+  content: ""; 
+  position: absolute; 
+  inset: 0; 
+  pointer-events: none; 
+  background-image: linear-gradient( to right, color-mix( in srgb, var(--border) 35%, transparent ) 1px, transparent 1px ), linear-gradient( to bottom, color-mix( in srgb, var(--border) 35%, transparent ) 1px, transparent 1px ); background-size: 52px 52px; opacity: 0.28; mask-image: radial-gradient( ellipse at center, black 0%, transparent 78% ); } */
+
 /* =========================================================
    GRAPH CONNECTIONS
 ========================================================= */
@@ -2868,25 +2886,34 @@ body::after {
   width: 100%;
   height: 100%;
 
+  overflow: visible;
+
   pointer-events: none;
+
+  z-index: 1;
 }
 
 .stack-connection {
+  fill: none;
+
   stroke: var(--border);
 
-  stroke-width: 0.18;
+  stroke-width: 0.22;
 
   opacity: 0.45;
 
+  /* vector-effect: non-scaling-stroke; */
+
   transition:
     opacity 250ms ease,
-    stroke-width 250ms ease;
+    stroke-width 250ms ease,
+    stroke 200ms ease;
 }
 
 .stack-connection.is-active {
   opacity: 0.9;
 
-  stroke: var(--foreground);
+  stroke: var(--accent);
 
   stroke-width: 0.3;
 }
@@ -2905,9 +2932,9 @@ body::after {
 
   z-index: 2;
 
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: block;
+  /* align-items: center; */
+  /* gap: 8px; */
 
   padding: 0;
 
@@ -2920,6 +2947,10 @@ body::after {
     translate(-50%, -50%);
 
   cursor: pointer;
+
+  animation-duration: 5.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
 
   transition:
     opacity 250ms ease,
@@ -2942,10 +2973,214 @@ body::after {
   opacity: 0.16;
 }
 
+/* ------------------------------------------------------------
+   FLOATING MOTION
+------------------------------------------------------------ */
+
+/* .stack-node-0 {
+  animation-name: stack-node-float-a;
+}
+
+.stack-node-1 {
+  animation-name: stack-node-float-b;
+}
+
+.stack-node-2 {
+  animation-name: stack-node-float-c;
+}
+
+@keyframes stack-node-float-a {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: -4px;
+  }
+}
+
+@keyframes stack-node-float-b {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: 4px;
+  }
+}
+
+@keyframes stack-node-float-c {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: -3px;
+  }
+} */
+
+
+/* ============================================================
+   NODE CAPSULE
+============================================================ */
+
+.stack-node-capsule {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 31px;
+
+  padding:
+    7px 12px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 999px;
+
+  background: var(--background);
+
+  box-shadow:
+    0 0 0 1px
+    color-mix(
+      in srgb,
+      var(--background) 50%,
+      transparent
+    );
+
+  white-space: nowrap;
+
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+
+/* ============================================================
+   NODE DOT
+============================================================ */
+
+.stack-node-dot {
+  width: 6px;
+  height: 6px;
+
+  flex: 0 0 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+
+  color: var(--muted-foreground);
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+
+/* ============================================================
+   NODE LABEL
+============================================================ */
+
+.stack-node-label {
+  font-size: 11px;
+
+  line-height: 1;
+
+  font-weight: 500;
+
+  letter-spacing: -0.01em;
+
+  color: var(--foreground);
+
+  transition:
+    color 180ms ease;
+}
+
+
+/* ============================================================
+   NODE HOVER
+============================================================ */
+
+.stack-node:hover {
+  transform:
+    translate(-50%, -50%)
+    translateY(-2px);
+}
+
+.stack-node:hover
+.stack-node-capsule,
+.stack-node.is-selected
+.stack-node-capsule {
+  border-color: var(--accent);
+
+  background: color-mix(
+    in srgb,
+    var(--accent) 5%,
+    var(--background)
+  );
+
+  color: var(--accent);
+
+  box-shadow:
+    0 0 0 1px
+    color-mix(
+      in srgb,
+      var(--accent) 14%,
+      transparent
+    ),
+    0 8px 28px
+    color-mix(
+      in srgb,
+      var(--accent) 10%,
+      transparent
+    );
+}
+
+.stack-node:hover
+.stack-node-label,
+.stack-node.is-selected
+.stack-node-label {
+  color: var(--accent);
+}
+
+.stack-node:hover
+.stack-node-dot,
+.stack-node.is-selected
+.stack-node-dot {
+  color: var(--accent);
+
+  background: var(--accent);
+
+  transform: scale(1.25);
+}
+
+
+/* ============================================================
+   DIMMED NODES
+============================================================ */
+
+.stack-node.is-dimmed {
+  opacity: 0.18;
+}
+
+.stack-node.is-dimmed:hover {
+  opacity: 1;
+}
+
 
 /* node square */
 
-.stack-node-square {
+/* .stack-node-square {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2973,9 +3208,9 @@ body::after {
 
   transition:
     transform 180ms ease;
-}
+} */
 
-.stack-node:hover .stack-node-square,
+/* .stack-node:hover .stack-node-square,
 .stack-node.is-selected .stack-node-square {
   background: var(--foreground);
 }
@@ -2988,14 +3223,14 @@ body::after {
 }
 
 
-/* label */
+
 
 .stack-node-label {
   white-space: nowrap;
 
   font-family: var(--font-geist-mono);
   font-size: 10px;
-}
+} */
 
 
 /* =========================================================
@@ -3008,6 +3243,8 @@ body::after {
   min-width: 0;
 
   background: transparent;
+
+  border-left: 1px solid var(--border);
 
   transition:
     background 200ms ease;
@@ -3046,14 +3283,14 @@ body::after {
   align-items: center;
   justify-content: space-between;
 
-  margin-bottom: 42px;
+  margin-bottom: 32px;
 }
 
 .stack-inspector-index {
   color: var(--muted-foreground);
 
   font-family: var(--font-geist-mono);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .stack-inspector-type {
@@ -3065,7 +3302,7 @@ body::after {
   color: var(--muted-foreground);
 
   font-family: var(--font-geist-mono);
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .stack-inspector h4 {
