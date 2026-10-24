@@ -1500,7 +1500,7 @@ export default function Stack() {
   ========================================================== */
 
   return (
-    <section className="stack-section">
+    <section className="stack-section" id="stack">
 
       {/* ======================================================
           TOP HEADING

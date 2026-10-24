@@ -31,7 +31,7 @@ function Corner({
   );
 }
 
-function CurvyBox({
+export function CurvyBox({
   className = "",
   children,
 }: {
