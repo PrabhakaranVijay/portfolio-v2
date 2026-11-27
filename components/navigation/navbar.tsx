@@ -1,338 +1,121 @@
-import Link from "next/link";
-import ReactMarkdown from "react-markdown";
+"use client";
 
-import announcement from "@/content/announcement-bar.json";
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { CurvyBox } from "@/components/background/hero-background";
+import { CTA_LINK, PRIMARY_NAV_ITEMS } from "./nav-config";
+import { NavigationProvider, useNavigation } from "./navigation-provider";
+import { NavTrigger } from "./nav-trigger";
+import { MegaMenu } from "./mega-menu";
+import { MobileNavigation } from "./mobile-navigation";
 import { ThemeToggle } from "./theme-toggle";
 
-const navItems = [
-  { label: "Projects", href: "#projects" },
-  { label: "Lab", href: "#lab" },
-  { label: "About", href: "#about" },
-];
-
-const cornerPath =
-  "M10.5 4C10.5 7.31371 7.81371 10 4.5 10H0.5V11H4.5C7.81371 11 10.5 13.6863 10.5 17V21H11.5V17C11.5 13.6863 14.1863 11 17.5 11H21.5V10H17.5C14.1863 10 11.5 7.31371 11.5 4V0H10.5V4Z";
-
-function Corner({ side }: { side: "left" | "right" }) {
+function PvLogo() {
   return (
-    <svg
-      aria-hidden="true"
-      fill="none"
-      height="21"
-      viewBox="0 0 22 21"
-      width="22"
-      className={`pointer-events-none absolute -bottom-[10.5px] ${
-        side === "left" ? "-left-[10.5px]" : "-right-[10.5px]"
-      }`}
+    <Link
+      href="/"
+      aria-label="Prabhakaran Vijay — Home"
+      className="group inline-flex items-center gap-2.5 transition-opacity hover:opacity-85"
     >
-      <path d={cornerPath} fill="var(--border)" />
-    </svg>
+      {/* <span className="flex size-8 items-center justify-center border border-border bg-surface-elevated font-mono text-xs font-bold tracking-tight text-foreground transition-colors group-hover:border-accent/50 group-hover:text-accent">
+        PV
+      </span> */}
+      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-foreground lg:text-xs">
+        PRABHAKARAN<span className="text-accent">.</span>VIJAY
+      </span>
+    </Link>
   );
 }
 
-// function AnnouncementBar() {
-//   if (!announcement.enabled) return null;
+function NavbarInner() {
+  const headerRef = useRef<HTMLElement>(null);
+  const { activeMenu, closeMenu, mobileOpen, toggleMobile } = useNavigation();
 
-//   return (
-//     <section className="relative z-[102]">
-//       <div className="relative mx-auto w-full max-w-[1335px] px-2 py-3 md:px-4 md:py-4">
-//         <div
-//           className="
-//             relative
-//             overflow-hidden
-//             rounded-[10px]
-//             bg-accent
-//             px-4
-//             py-3
-//             text-center
-//             font-mono
-//             text-xs
-//             text-background
-//             md:px-6
-//             md:py-4
-//             md:text-sm
-//           "
-//         >
-//           <span className="relative z-10">
-//             {announcement.message && (
-//               <ReactMarkdown
-//                 components={{
-//                   p: ({ children }) => <span>{children}</span>,
-//                   strong: ({ children }) => (
-//                     <strong className="font-bold">{children}</strong>
-//                   ),
-//                 }}
-//               >
-//                 {announcement.message}
-//               </ReactMarkdown>
-//             )}
+  // Close desktop mega menu on outside click
+  useEffect(() => {
+    if (!activeMenu) return;
 
-//             {announcement.link && announcement.linkText && (
-//               <>
-//                 {" "}
-//                 <Link
-//                   href={announcement.link}
-//                   target={
-//                     announcement.link.startsWith("http")
-//                       ? "_blank"
-//                       : undefined
-//                   }
-//                   rel={
-//                     announcement.link.startsWith("http")
-//                       ? "noopener noreferrer"
-//                       : undefined
-//                   }
-//                   className="
-//                     font-medium
-//                     underline
-//                     underline-offset-2
-//                     transition-opacity
-//                     hover:opacity-70
-//                   "
-//                 >
-//                   {announcement.linkText}
-//                 </Link>
-//               </>
-//             )}
-//           </span>
-//         </div>
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        closeMenu();
+      }
+    };
 
-//         {/* Full-width border */}
-//         <div
-//           className="
-//             absolute
-//             bottom-0
-//             left-[calc(50%-50vw)]
-//             h-px
-//             w-screen
-//             bg-border
-//           "
-//         />
-
-//         <Corner side="left" />
-//         <Corner side="right" />
-//       </div>
-//     </section>
-//   );
-// }
-
-function AnnouncementBar() {
-  if (!announcement.enabled) return null;
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [activeMenu, closeMenu]);
 
   return (
-    <section className="relative z-[102]">
-      <div className="relative mx-auto w-full max-w-[1335px] px-2 py-2 md:px-4 md:py-3">
-        <div
-          className="
-            relative
-            w-full
-            overflow-hidden
-            rounded-[14px]
-            bg-accent
-            px-4
-            py-2
-            text-center
-            font-mono
-            text-xs
-            leading-5
-            text-background
-            md:px-6
-            md:py-2
-            md:text-sm
-          "
-        >
-          <div className="relative z-10 flex items-center justify-center gap-2">
-            {announcement.message && (
-              <ReactMarkdown
-                components={{
-                  p: ({ children }) => (
-                    <span>{children}</span>
-                  ),
-                  strong: ({ children }) => (
-                    <strong className="font-bold">
-                      {children}
-                    </strong>
-                  ),
-                }}
-              >
-                {announcement.message}
-              </ReactMarkdown>
-            )}
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-[101] w-full"
+    >
+      <div className="border-b border-border bg-background/95 backdrop-blur-sm">
+        <div className="mx-auto w-full max-w-[1335px]">
+        <div className="relative flex h-16 items-center justify-between border-x border-border px-5 lg:px-8">
+          <CurvyBox className="inset-0 border-0" />
+          {/* Left: PV Monogram */}
+          <PvLogo />
 
-            {announcement.link && announcement.linkText && (
-              <Link
-                href={announcement.link}
-                target={
-                  announcement.link.startsWith("http")
-                    ? "_blank"
-                    : undefined
-                }
-                rel={
-                  announcement.link.startsWith("http")
-                    ? "noopener noreferrer"
-                    : undefined
-                }
-                className="
-                  shrink-0
-                  font-medium
-                  underline
-                  underline-offset-2
-                  transition-opacity
-                  hover:opacity-70
-                "
-              >
-                {announcement.linkText}
-              </Link>
-            )}
+          {/* Center: Primary Navigation (Desktop) */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-1 md:flex"
+          >
+            {PRIMARY_NAV_ITEMS.map((item) => (
+              <NavTrigger key={item.id} item={item} />
+            ))}
+          </nav>
+
+          {/* Right: Theme Toggle + CTA + Mobile Hamburger */}
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
+
+            <Link
+              href={CTA_LINK.href}
+              onClick={closeMenu}
+              className="hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-background transition-transform hover:-translate-y-0.5 hover:bg-accent-hover md:inline-flex"
+            >
+              <span>{CTA_LINK.label}</span>
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={toggleMobile}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation-panel"
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="flex size-9 items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-colors hover:bg-surface-elevated md:hidden"
+            >
+              {mobileOpen ? (
+                <X className="size-4" aria-hidden="true" />
+              ) : (
+                <Menu className="size-4" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
-
-        {/* Bottom border */}
-        <div
-          className="
-            absolute
-            bottom-0
-            left-[calc(50%-50vw)]
-            h-px
-            w-screen
-            bg-border
-          "
-        />
-
-        {/* Custom corners */}
-        <Corner side="left" />
-        <Corner side="right" />
+        </div>
       </div>
-    </section>
+
+      {/* Desktop Mega Menu Dropdown */}
+      <MegaMenu />
+
+      {/* Dedicated Mobile Navigation */}
+      <MobileNavigation />
+    </header>
   );
 }
 
 export function Navbar() {
   return (
-    <>
-      {/* NOT STICKY */}
-      {/* <AnnouncementBar /> */}
-
-      {/* ONLY THE NAVBAR IS STICKY */}
-      <header
-        className="
-          sticky
-          top-0
-          z-[101]
-          w-full
-          border-b
-          border-border
-          bg-background/95
-          backdrop-blur-sm
-        "
-      >
-        <div className="mx-auto w-full max-w-[1335px]">
-          <div
-            className="
-              flex
-              h-16
-              items-center
-              justify-between
-              border-x
-              border-border
-              px-5
-              lg:px-8
-            "
-          >
-            {/* Brand */}
-            <Link
-              href="/"
-              className="
-                font-mono
-                text-xs
-                font-bold
-                uppercase
-                tracking-[0.12em]
-                transition-opacity
-                hover:opacity-70
-              "
-            >
-              PRABHAKARAN.VIJAY
-            </Link>
-
-            {/* Navigation */}
-            <nav
-              aria-label="Primary navigation"
-              className="
-                absolute
-                left-1/2
-                hidden
-                -translate-x-1/2
-                items-center
-                gap-8
-                md:flex
-              "
-            >
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="
-                    text-sm
-                    text-foreground-muted
-                    transition-colors
-                    hover:text-foreground
-                  "
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-
-            {/* Actions */}
-            <div className="flex items-center gap-2">
-              <a
-                href="https://github.com/PrabhakaranVijay"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="
-                  hidden
-                  items-center
-                  gap-1.5
-                  rounded-lg
-                  px-3
-                  py-2
-                  text-sm
-                  text-foreground-muted
-                  transition-colors
-                  hover:bg-surface-elevated
-                  hover:text-foreground
-                  sm:flex
-                "
-              >
-                <span className="font-mono text-xs">&lt;/&gt;</span>
-                GitHub
-              </a>
-
-              <ThemeToggle />
-
-              <Link
-                href="#contact"
-                className="
-                  hidden
-                  rounded-full
-                  bg-accent
-                  px-4
-                  py-2
-                  text-xs
-                  font-semibold
-                  text-background
-                  transition-transform
-                  hover:-translate-y-0.5
-                  sm:block
-                "
-              >
-                Let's talk →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </header>
-    </>
+    <NavigationProvider>
+      <NavbarInner />
+    </NavigationProvider>
   );
 }

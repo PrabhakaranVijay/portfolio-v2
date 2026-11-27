@@ -66,7 +66,7 @@ export function Hero() {
               mx-auto
               max-w-5xl
               text-balance
-              text-6xl
+              text-[clamp(2.5rem,11vw,4.5rem)]
               font-semibold
               leading-[0.92]
               tracking-[-0.055em]
