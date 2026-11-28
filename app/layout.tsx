@@ -62,6 +62,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="color-scheme" content="light dark" />
+      </head>
       <body className={`${geist.variable} ${geistMono.variable}`}>
         <JsonLd data={getPersonSchema()} />
         <JsonLd data={getWebSiteSchema()} />

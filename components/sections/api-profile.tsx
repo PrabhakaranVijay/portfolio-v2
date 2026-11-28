@@ -713,6 +713,10 @@ export default function ApiProfile() {
     event: React.KeyboardEvent<HTMLInputElement>
   ) => {
     if (event.key === "Enter") {
+      if (event.nativeEvent.isComposing || event.keyCode === 229) {
+        return;
+      }
+      event.preventDefault();
       sendRequest();
     }
   };
@@ -1142,7 +1146,7 @@ function JsonViewer({
         >
 
           <span className="api-json-key">
-            "{key}"
+            &quot;{key}&quot;
           </span>
 
           <span className="api-json-punctuation">

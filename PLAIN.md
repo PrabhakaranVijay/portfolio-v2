@@ -19,18 +19,18 @@ Objective: Establish the website architecture, navigation, branding and common d
 1.1 Multipage architecture
 - [/] Convert to multipage architecture.
 - [x] Navbar — Home, Projects, About, Blogs, Certifications.
-- [ ] Add Journey page.
+- [/] Add Journey page.
 - [ ] Define route architecture and dynamic routes.
-- [ ] Add active navigation indicators.
-- [ ] Add responsive mobile navigation.
-- [ ] Implement consistent page layouts.
-- [ ] Add custom 404 page.
+- [x] Add active navigation indicators.
+- [x] Add responsive mobile navigation.
+- [x] Implement consistent page layouts.
+- [/] Add custom 404 page.
 1.2 Design system
-- [ ] Establish color palette and design tokens.
-- [ ] Define typography system.
-- [ ] Standardize spacing and layout.
-- [ ] Create reusable buttons, cards and UI components.
-- [ ] Define animation and transition conventions.
+- [/] Establish color palette and design tokens.
+- [/] Define typography system.
+- [/] Standardize spacing and layout.
+- [/] Create reusable buttons, cards and UI components.
+- [/] Define animation and transition conventions.
 1.3 Branding
 - [ ] Create personal PV logo / monogram.
 - [ ] Create 16×16 favicon.
@@ -45,13 +45,13 @@ Objective: Establish the website architecture, navigation, branding and common d
 - [ ] Responsive typography and spacing.
 - [ ] Touch-friendly interactions.
 1.5 SEO foundations
-- [ ] Page-specific metadata.
-- [ ] Open Graph metadata.
-- [ ] Twitter/X social cards.
-- [ ] Sitemap.xml.
-- [ ] Robots.txt.
-- [ ] Canonical URLs.
-- [ ] Structured data / JSON-LD.
+- [/] Page-specific metadata.
+- [/] Open Graph metadata.
+- [/] Twitter/X social cards.
+- [/] Sitemap.xml.
+- [/] Robots.txt.
+- [/] Canonical URLs.
+- [/] Structured data / JSON-LD.
 Additional:
 - [ ] Establish reusable loading and error states.
 - [ ] Configure global error boundaries.
