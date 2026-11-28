@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { SectionLabel } from "../ui/section-label";
 
 import AsciiWaveBackground from "@/components/background/AsciiWaveBackground";
@@ -85,7 +86,12 @@ export default function About() {
               density={6}
             />
 
-            <img src={meImage.src} alt="Me" width={400} height={400} />
+            <img
+              src={meImage.src}
+              alt="Prabhakaran Vijay, AI/ML Engineer and Full Stack Developer"
+              width={400}
+              height={400}
+            />
           </div>
         </div>
 
@@ -120,19 +126,19 @@ export default function About() {
 
 
           </div>
-          <CurvyBox className="bottom-0 w-full flex h-16 divide-x divide-border border-x-0 border-b-0">
-            <a href="https://github.com/PrabhakaranVijay" target="_blank" rel="noopener noreferrer" className="pointer-events-auto flex-1 flex items-center justify-center gap-2 text-muted-foreground hover:text-[var(--accent)] hover:bg-white/5 transition-colors">
-              <GithubIcon className="w-4 h-4" />
-              <span className="text-sm font-medium uppercase tracking-wider">GitHub</span>
+          <CurvyBox className="bottom-0 w-full flex h-14 sm:h-16 divide-x divide-border border-x-0 border-b-0">
+            <a href="https://github.com/PrabhakaranVijay" target="_blank" rel="noopener noreferrer" className="pointer-events-auto flex-1 flex items-center justify-center gap-1.5 sm:gap-2 px-2 text-muted-foreground hover:text-[var(--accent)] hover:bg-white/5 transition-colors">
+              <GithubIcon className="w-4 h-4 shrink-0" />
+              <span className="text-xs sm:text-sm font-medium uppercase tracking-wider">GitHub</span>
             </a>
-            <a href="https://www.linkedin.com/in/prabhakaran-vijay" target="_blank" rel="noopener noreferrer" className="pointer-events-auto flex-1 flex items-center justify-center gap-2 text-muted-foreground hover:text-[var(--accent)] hover:bg-white/5 transition-colors">
-              <LinkedinIcon className="w-4 h-4" />
-              <span className="text-sm font-medium uppercase tracking-wider">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/prabhakaran-vijay" target="_blank" rel="noopener noreferrer" className="pointer-events-auto flex-1 flex items-center justify-center gap-1.5 sm:gap-2 px-2 text-muted-foreground hover:text-[var(--accent)] hover:bg-white/5 transition-colors">
+              <LinkedinIcon className="w-4 h-4 shrink-0" />
+              <span className="text-xs sm:text-sm font-medium uppercase tracking-wider">LinkedIn</span>
             </a>
-            <a href="#" className="pointer-events-auto flex-1 flex items-center justify-center gap-2 text-muted-foreground hover:text-[var(--accent)] hover:bg-white/5 transition-colors">
-              <FolderGit2 className="w-4 h-4" />
-              <span className="text-sm font-medium uppercase tracking-wider">Projects</span>
-            </a>
+            <Link href="/projects" className="pointer-events-auto flex-1 flex items-center justify-center gap-1.5 sm:gap-2 px-2 text-muted-foreground hover:text-[var(--accent)] hover:bg-white/5 transition-colors">
+              <FolderGit2 className="w-4 h-4 shrink-0" />
+              <span className="text-xs sm:text-sm font-medium uppercase tracking-wider">Projects</span>
+            </Link>
           </CurvyBox>
         </div>
       </div>
